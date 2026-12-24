@@ -11,9 +11,8 @@ yarn-error.log*
 target/
 .mvn/timing.properties
 
-.env
-.env.local
-.env.*.local
+# Any env file may hold passwords; only the examples are committed.
+.env*
 !.env.example
 
 .idea/
