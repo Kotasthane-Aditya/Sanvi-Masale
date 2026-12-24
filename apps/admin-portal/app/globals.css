@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #d71920;
+  --color-brand-dark: #a50f15;
+  --color-sun: #ffe600;
+  --color-gold: #d9a020;
+  --color-cream: #fffaf0;
+  --font-sans: "Poppins", "Inter", "Segoe UI", system-ui, "Noto Sans Devanagari", "Noto Serif Devanagari", sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: #2a1a12;
+}
+
+/* Bars and heat squares are background colours, which browsers leave out of print by default. */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  section {
+    break-inside: avoid;
+  }
+}
+
+/* Small touches of motion for the product and category windows. */
+@media (prefers-reduced-motion: no-preference) {
+  .modal[open] {
+    animation: rise 0.25s ease-out;
+  }
+  .pop {
+    animation: pop 0.35s cubic-bezier(0.2, 1.6, 0.4, 1);
+  }
+  .confetti span {
+    position: absolute;
+    top: -12px;
+    width: 8px;
+    height: 12px;
+    border-radius: 2px;
+    animation: fall 1.8s ease-in forwards;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .confetti {
+    display: none;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+}
+@keyframes fall {
+  to {
+    opacity: 0;
+    transform: translateY(420px) rotate(540deg);
+  }
+}
+

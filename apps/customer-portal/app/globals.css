@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #d71920;
+  --color-brand-dark: #a50f15;
+  --color-sun: #ffe600;
+  --color-gold: #d9a020;
+  --color-cream: #fffaf0;
+  --font-sans: "Poppins", "Inter", "Segoe UI", system-ui, "Noto Sans Devanagari", "Noto Serif Devanagari", sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: #2a1a12;
+}

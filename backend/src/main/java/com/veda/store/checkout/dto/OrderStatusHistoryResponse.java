@@ -1,0 +1,11 @@
+package com.veda.store.checkout.dto;
+
+import java.time.Instant;
+
+public record OrderStatusHistoryResponse(
+        String fromStatus,
+        String toStatus,
+        String actorType,
+        String reason,
+        Instant createdAt
+) {}

@@ -1,0 +1,103 @@
+spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration
+  application:
+    name: veda-store-api
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX:10}
+      connection-timeout: 3000
+  servlet:
+    multipart:
+      max-file-size: 2MB
+      max-request-size: 3MB
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: false
+    validate-on-migrate: true
+    out-of-order: false
+    clean-disabled: true
+  data:
+    web:
+      page:
+        default-size: 20
+        max-size: 100
+
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
+
+app:
+  name: ${APP_NAME:veda-store-api}
+  version: ${APP_VERSION:1.0.0}
+  environment: ${APP_ENV:local}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:3001,http://localhost:3002}
+  security:
+    jwt-secret: ${JWT_SECRET}
+    jwt-issuer: ${JWT_ISSUER:veda-store-api}
+    jwt-audience: ${JWT_AUDIENCE:sanvi-portals}
+    access-token-ttl-seconds: ${JWT_ACCESS_TTL_SECONDS:900}
+    refresh-token-ttl-seconds: ${JWT_REFRESH_TTL_SECONDS:604800}
+    max-failed-login-attempts: ${AUTH_MAX_FAILED_LOGIN_ATTEMPTS:5}
+    lockout-minutes: ${AUTH_LOCKOUT_MINUTES:15}
+    login-rate-limit-per-minute: ${AUTH_LOGIN_RATE_LIMIT_PER_MINUTE:10}
+    refresh-rate-limit-per-minute: ${AUTH_REFRESH_RATE_LIMIT_PER_MINUTE:30}
+    trust-forwarded-headers: ${AUTH_TRUST_FORWARDED_HEADERS:false}
+    trusted-proxy-ips: ${AUTH_TRUSTED_PROXY_IPS:}
+    refresh-cookie-secure: ${AUTH_REFRESH_COOKIE_SECURE:false}
+    refresh-cookie-same-site: ${AUTH_REFRESH_COOKIE_SAME_SITE:Lax}
+    bootstrap-admin-email: ${BOOTSTRAP_ADMIN_EMAIL:}
+    bootstrap-admin-password: ${BOOTSTRAP_ADMIN_PASSWORD:}
+  media:
+    upload-dir: ${MEDIA_UPLOAD_DIR:./data/uploads}
+  demo:
+    enabled: ${DEMO_MODE:false}
+    password: ${DEMO_PASSWORD:}
+    sales-history: ${DEMO_SALES_HISTORY:true}
+  analytics:
+    zone: ${ANALYTICS_ZONE:Asia/Kolkata}
+  checkout:
+    flat-shipping-fee: ${CHECKOUT_FLAT_SHIPPING_FEE:99.00}
+    free-shipping-threshold: ${CHECKOUT_FREE_SHIPPING_THRESHOLD:1999.00}
+    cod-enabled: ${CHECKOUT_COD_ENABLED:false}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+      show-components: never
+  info:
+    env:
+      enabled: true
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+    operations-sorter: method
+  packages-to-scan: com.veda.store
