@@ -1,12 +1,14 @@
+"use client";
+
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
 import { BuyBox } from "@/components/BuyBox";
 import { ProductArt } from "@/components/ProductArt";
 import { ProductGrid } from "@/components/ProductCard";
 import { catalog, marathiName, packs, type Product } from "@/lib/catalog";
+import { storeName } from "@/lib/brand";
 import { ApiError } from "@/lib/session";
-
-export const dynamic = "force-dynamic";
 
 const ABOUT = [["ingredients", "Ingredients"], ["howToUse", "How to use"], ["storage", "Storage and shelf life"]];
 
@@ -50,24 +52,39 @@ function About({ product }: { product: Product }) {
   );
 }
 
-export default async function ProductDetailPage({ params }: { params: Promise<{ idOrSlug: string }> }) {
-  const { idOrSlug } = await params;
-  let product: Product;
-  try {
-    product = await catalog.product(idOrSlug);
-  } catch (caught) {
-    // Only "no such product" is a missing page; anything else is a problem on our side.
-    if (caught instanceof ApiError && caught.status >= 400 && caught.status < 500) notFound();
-    return (
-      <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
-        <p role="alert" className="rounded-xl bg-red-50 p-6 text-center text-brand">This product could not be loaded. Please refresh in a moment.</p>
-      </main>
-    );
-  }
-  const related = await catalog
-    .products({ categoryId: product.categoryId, size: "20", sort: "oldest" })
-    .then((r) => r.content.filter((p) => p.id !== product.id).slice(0, 4))
-    .catch(() => [] as Product[]);
+function Note({ children }: { children: React.ReactNode }) {
+  return (
+    <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
+      <p className="rounded-2xl border border-dashed border-stone-300 bg-white p-10 text-center">{children}</p>
+    </main>
+  );
+}
+
+function ProductDetail({ item }: { item: string }) {
+  const [product, setProduct] = useState<Product | null>(null);
+  const [problem, setProblem] = useState<"missing" | "failed" | null>(item ? null : "missing");
+  const [related, setRelated] = useState<Product[]>([]);
+
+  useEffect(() => {
+    if (!item) return;
+    let current = true;
+    catalog.product(item).then((found) => {
+      if (!current) return;
+      setProduct(found);
+      document.title = `${found.name} | ${storeName}`;
+      catalog.products({ categoryId: found.categoryId, size: "20", sort: "oldest" })
+        .then((r) => { if (current) setRelated(r.content.filter((p) => p.id !== found.id).slice(0, 4)); })
+        .catch(() => undefined);
+    }).catch((caught) => {
+      // Only "no such product" is a missing page; anything else is a problem on our side.
+      if (current) setProblem(caught instanceof ApiError && caught.status >= 400 && caught.status < 500 ? "missing" : "failed");
+    });
+    return () => { current = false; };
+  }, [item]);
+
+  if (problem === "missing") return <Note>We could not find that product. <Link href="/catalog" className="font-bold text-brand underline">See all masale</Link></Note>;
+  if (problem === "failed") return <Note><span role="alert">This product could not be loaded. Please refresh in a moment.</span></Note>;
+  if (!product) return <Note>Loading…</Note>;
 
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
@@ -90,4 +107,18 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
       )}
     </main>
   );
+}
+
+export default function ProductPage() {
+  return (
+    <Suspense fallback={<Note>Loading…</Note>}>
+      <ProductFromAddress />
+    </Suspense>
+  );
+}
+
+function ProductFromAddress() {
+  const item = useSearchParams().get("item") ?? "";
+  // A new product starts from a clean page.
+  return <ProductDetail key={item} item={item} />;
 }

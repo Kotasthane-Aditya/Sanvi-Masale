@@ -1,0 +1,9 @@
+# Used by the Dockerfile in this folder. Keep env files, which hold passwords, out of the build.
+**/.env*
+**/node_modules
+**/.next
+**/out
+**/target
+.git
+backend/data
+docs

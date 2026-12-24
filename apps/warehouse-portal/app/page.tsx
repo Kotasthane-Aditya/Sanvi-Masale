@@ -26,7 +26,7 @@ function OrderCard({ row, images, busy, move }: { row: StaffOrder; images: Map<s
           <p className="text-xs text-stone-500">{new Date(order.placedAt).toLocaleString("en-IN")} · {a.fullName}, {a.city} {a.postalCode}</p>
         </div>
         <div className="flex items-center gap-3">
-          <Link href={`/slip/${order.orderNumber}`} className="text-sm font-bold text-brand underline">Packing slip</Link>
+          <Link href={`/slip?order=${order.orderNumber}`} className="text-sm font-bold text-brand underline">Packing slip</Link>
           <StatusBadge status={order.status} />
         </div>
       </div>

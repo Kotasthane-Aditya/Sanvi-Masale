@@ -10,7 +10,7 @@ import { button, ghost, input } from "../ui";
 import { slugFor } from "@/lib/slug";
 import { aboutOf, photoProblem, publishSteps, store, type Category, type Product } from "@/lib/store";
 
-const SHOP_URL = process.env.NEXT_PUBLIC_SHOP_URL || "http://localhost:3000";
+const SHOP_URL = (process.env.NEXT_PUBLIC_SHOP_URL || "http://localhost:3000").replace(/\/+$/, "");
 const STEPS = ["Photo & name", "Sizes & prices", "Check & publish"];
 
 export function ProductStudio({ categories, products, categoryId, onCategory, onNewCategory, onPublished, onClose }: {
@@ -109,7 +109,7 @@ export function ProductStudio({ categories, products, categoryId, onCategory, on
             <p className="mt-2 text-2xl font-extrabold text-brand">{published.name} is in your shop</p>
             <p className="mt-1 text-sm text-stone-600">{packs.length} pack size(s) in {category?.name}.</p>
             <div className="relative mt-5 flex flex-wrap justify-center gap-3 md:justify-start">
-              <a href={`${SHOP_URL}/catalog/${published.slug}`} target="_blank" rel="noreferrer" className={button}>See it in the shop ↗</a>
+              <a href={`${SHOP_URL}/product?item=${published.slug}`} target="_blank" rel="noreferrer" className={button}>See it in the shop ↗</a>
               <button type="button" className={ghost} onClick={another}>Add another</button>
               <button type="button" className={ghost} onClick={onClose}>Done</button>
             </div>

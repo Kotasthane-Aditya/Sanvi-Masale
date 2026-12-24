@@ -1,6 +1,7 @@
 package com.sanvimasale.store.config;
 
 import com.sanvimasale.store.auth.security.JwtAuthenticationFilter;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -15,6 +16,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter;
+import org.springframework.security.web.header.writers.DelegatingRequestMatcherHeaderWriter;
+import org.springframework.security.web.header.writers.StaticHeadersWriter;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
@@ -25,6 +28,29 @@ import java.util.List;
 @EnableWebSecurity
 @EnableMethodSecurity
 public class SecurityConfig {
+
+    private static final String API_CONTENT_POLICY =
+            "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
+    private static final String PAGE_CONTENT_POLICY =
+            "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
+                    + "img-src 'self' data: blob: https:; object-src 'none'; frame-ancestors 'none'; "
+                    + "base-uri 'self'; form-action 'self'";
+
+    private static boolean isApi(HttpServletRequest request) {
+        String path = request.getRequestURI();
+        return path.startsWith("/api/") || path.startsWith("/actuator");
+    }
+
+    /** Reading anything outside the API: the portal pages and their files, which hold no private data. */
+    private static boolean isPortalFile(HttpServletRequest request) {
+        return ("GET".equals(request.getMethod()) || "HEAD".equals(request.getMethod())) && !isApi(request);
+    }
+
+    /** True when a browser is calling from a page this same server handed out. */
+    private static boolean isOwnPage(String origin, String host) {
+        return origin != null && host != null
+                && (origin.equalsIgnoreCase("https://" + host) || origin.equalsIgnoreCase("http://" + host));
+    }
 
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http, JwtAuthenticationFilter jwtAuthenticationFilter) throws Exception {
@@ -42,6 +68,7 @@ public class SecurityConfig {
                                 "/actuator/health",
                                 "/error"
                         ).permitAll()
+                        .requestMatchers(SecurityConfig::isPortalFile).permitAll()
                         .requestMatchers(HttpMethod.POST,
                                 "/api/v1/auth/register",
                                 "/api/v1/auth/login",
@@ -60,7 +87,11 @@ public class SecurityConfig {
                     headers.contentTypeOptions(Customizer.withDefaults());
                     headers.referrerPolicy(r -> r.policy(ReferrerPolicyHeaderWriter.ReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN));
                     headers.permissionsPolicyHeader(p -> p.policy("camera=(), microphone=(), geolocation=(), payment=()"));
-                    headers.contentSecurityPolicy(csp -> csp.policyDirectives("default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"));
+                    // The API returns data only; the portal pages have to run their own scripts.
+                    headers.addHeaderWriter(new DelegatingRequestMatcherHeaderWriter(
+                            SecurityConfig::isApi, new StaticHeadersWriter("Content-Security-Policy", API_CONTENT_POLICY)));
+                    headers.addHeaderWriter(new DelegatingRequestMatcherHeaderWriter(
+                            request -> !isApi(request), new StaticHeadersWriter("Content-Security-Policy", PAGE_CONTENT_POLICY)));
                 })
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
@@ -84,6 +115,17 @@ public class SecurityConfig {
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/api/**", configuration);
-        return source;
+        // Behind a host's HTTPS proxy the server sees plain HTTP, so it would treat its own pages as
+        // another site. Allow them by matching the address the browser asked for.
+        return request -> {
+            CorsConfiguration allowed = source.getCorsConfiguration(request);
+            String origin = request.getHeader("Origin");
+            if (allowed == null || !isOwnPage(origin, request.getHeader("Host"))) {
+                return allowed;
+            }
+            CorsConfiguration own = new CorsConfiguration(allowed);
+            own.setAllowedOrigins(List.of(origin));
+            return own;
+        };
     }
 }

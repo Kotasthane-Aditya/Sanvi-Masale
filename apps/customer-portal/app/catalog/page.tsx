@@ -1,16 +1,43 @@
+"use client";
+
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
 import { ProductGrid } from "@/components/ProductCard";
 import { catalog, type CategoryNode, type Product } from "@/lib/catalog";
 
-export const dynamic = "force-dynamic";
+type Query = { categoryId?: string; q?: string; sort: string };
 
-export default async function CatalogPage({ searchParams }: { searchParams: Promise<{ categoryId?: string; q?: string; sort?: string }> }) {
-  const { categoryId, q, sort = "oldest" } = await searchParams;
-  let failed = false;
-  const [categories, products] = await Promise.all([
-    catalog.categories().catch(() => [] as CategoryNode[]),
-    catalog.products({ categoryId, q, sort, size: "100" }).then((r) => r.content).catch(() => { failed = true; return [] as Product[]; }),
-  ]);
+export default function CatalogPage() {
+  return (
+    <Suspense>
+      <CatalogFromAddress />
+    </Suspense>
+  );
+}
+
+function CatalogFromAddress() {
+  const params = useSearchParams();
+  return <Catalog categoryId={params.get("categoryId") ?? undefined} q={params.get("q") ?? undefined} sort={params.get("sort") ?? "oldest"} />;
+}
+
+function Catalog({ categoryId, q, sort }: Query) {
+  const [categories, setCategories] = useState<CategoryNode[]>([]);
+  const [result, setResult] = useState<{ key: string; products: Product[]; failed: boolean } | null>(null);
+  const key = JSON.stringify([categoryId, q, sort]);
+  // The last answer is only shown for the search it belongs to.
+  const loading = result?.key !== key;
+  const products = loading ? [] : result.products;
+  const failed = !loading && result.failed;
+
+  useEffect(() => { catalog.categories().then(setCategories).catch(() => undefined); }, []);
+  useEffect(() => {
+    let current = true;
+    catalog.products({ categoryId, q, sort, size: "100" })
+      .then((r) => { if (current) setResult({ key, products: r.content, failed: false }); })
+      .catch(() => { if (current) setResult({ key, products: [], failed: true }); });
+    return () => { current = false; };
+  }, [key, categoryId, q, sort]);
 
   const chip = (label: string, id?: string) => (
     <Link key={id ?? "all"} href={id ? `/catalog?categoryId=${id}` : "/catalog"}
@@ -31,7 +58,9 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
         {chip("All")}
         {categories.map((c) => chip(c.name, c.id))}
       </div>
-      {failed ? (
+      {loading ? (
+        <p className="p-6 text-center text-stone-500">Loading…</p>
+      ) : failed ? (
         <p role="alert" className="rounded-xl bg-red-50 p-6 text-center text-brand">Our products could not be loaded. Please refresh in a moment.</p>
       ) : products.length === 0 ? (
         <p className="rounded-2xl border border-dashed border-stone-300 bg-white p-10 text-center">

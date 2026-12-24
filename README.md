@@ -168,6 +168,14 @@ make docker-down
 Services are named `postgres`, `api`, `customer-portal`, `admin-portal`,
 `warehouse-portal` on network `sanvi-masale_default`.
 
+## Hosting the whole store as one service
+
+The `Dockerfile` in this folder builds one image with the API and all three portals:
+shop at `/`, admin at `/admin`, warehouse at `/warehouse`. On Render, leave **Root Directory**
+empty, with Dockerfile Path `./Dockerfile` and build context `.`; the health check path is
+`/api/v1/health`. No portal address or CORS setting is needed, because the portals call the
+server that served them. The API's environment variables are listed below.
+
 ## API endpoints
 
 | Method | Path | Description |
@@ -205,9 +213,9 @@ routes require endpoint-specific permissions.
 - Portal builds: all three `Compiled successfully`
 - TypeScript checks: all three portals pass
 - API health: `UP`; database `UP`; Flyway `UP`, 11 migrations, version `11`
-- Storefront: `/catalog`, `/catalog/[idOrSlug]`, `/account`, `/cart`, `/checkout`, `/orders`
+- Storefront: `/catalog`, `/product?item=…`, `/account`, `/cart`, `/checkout`, `/orders`
 - Admin portal: `/login`, `/`, `/analytics`, `/orders`, `/products`, `/stock`, `/customers`
-- Warehouse portal: `/login`, `/`, `/stock`, `/slip/[orderNumber]`
+- Warehouse portal: `/login`, `/`, `/stock`, `/slip?order=…`
 - OpenAPI JSON: `200 OK`; Swagger UI: `302` redirect
 - Portal home pages: `200 OK` on ports 3000, 3011, 3012
 - Portal health pages: `200 OK`, API `UP`, Flyway `UP`

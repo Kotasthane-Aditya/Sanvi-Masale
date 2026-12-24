@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
 import { AdminShell } from "@/components/AdminShell";
-import { storeName } from "@/lib/brand";
+import { asset, storeName } from "@/lib/brand";
 
 export const metadata: Metadata = {
   title: `${storeName} Admin`,
   description: "Manage orders, products and stock.",
-  icons: { icon: "/brand/icon.png" },
+  icons: { icon: asset("/brand/icon.png") },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

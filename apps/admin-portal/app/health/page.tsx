@@ -1,4 +1,8 @@
+"use client";
+
 import Link from "next/link";
+import { useCallback, useEffect, useState } from "react";
+import { api } from "@/lib/session";
 
 type HealthResponse = {
   status: string;
@@ -10,37 +14,27 @@ type HealthResponse = {
   flyway: { status: string; appliedMigrations: number; currentVersion: string | null };
 };
 
-async function getHealth(): Promise<HealthResponse | null> {
-  const base = process.env.INTERNAL_API_URL;
-  if (!base) {
-    return null;
-  }
+export default function HealthPage() {
+  const [health, setHealth] = useState<HealthResponse | null>(null);
+  const [checking, setChecking] = useState(true);
 
-  try {
-    const response = await fetch(`${base.replace(/\/+$/, "")}/api/v1/health`, {
-      cache: "no-store",
-      headers: { accept: "application/json" },
-    });
-    if (!response.ok) {
-      return null;
-    }
-    return (await response.json()) as HealthResponse;
-  } catch {
-    return null;
-  }
-}
-
-export const dynamic = "force-dynamic";
-
-export default async function HealthPage() {
-  const health = await getHealth();
+  const check = useCallback(() => {
+    setChecking(true);
+    api<HealthResponse>("/api/v1/health")
+      .then(setHealth)
+      .catch(() => setHealth(null))
+      .finally(() => setChecking(false));
+  }, []);
+  useEffect(check, [check]);
 
   return (
       <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-16 sm:px-6">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-700">Platform status</p>
         <h1 className="mt-3 text-4xl font-serif">System health</h1>
 
-        {health ? (
+        {checking ? (
+          <p className="mt-8 text-sm text-stone-500">Checking…</p>
+        ) : health ? (
           <div className="mt-8 space-y-6">
             <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-stone-300 bg-white p-6">
               <span className={`h-3 w-3 rounded-full ${health.status === "UP" ? "bg-emerald-500" : "bg-red-500"}`} />
@@ -76,18 +70,15 @@ export default async function HealthPage() {
               <Link href="/" className="rounded-full border border-stone-300 bg-white px-5 py-3 text-sm font-semibold">
                 Back to overview
               </Link>
-              <a href="/health" className="rounded-full bg-stone-900 px-5 py-3 text-sm font-semibold text-white">
+              <button onClick={check} className="rounded-full bg-stone-900 px-5 py-3 text-sm font-semibold text-white">
                 Refresh
-              </a>
+              </button>
             </div>
           </div>
         ) : (
           <div className="mt-8 rounded-2xl border border-red-200 bg-red-50 p-6 text-red-800">
             <p className="text-lg font-semibold">The API is unreachable.</p>
-            <p className="mt-2 text-sm">
-              Start the backend with <code className="rounded bg-white px-1 py-0.5">make dev-backend</code> and ensure{" "}
-              <code className="rounded bg-white px-1 py-0.5">INTERNAL_API_URL</code> points to it.
-            </p>
+            <p className="mt-2 text-sm">Please try again in a minute.</p>
           </div>
         )}
       </main>

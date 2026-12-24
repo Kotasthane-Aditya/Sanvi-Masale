@@ -1,14 +1,23 @@
 "use client";
 
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
+import { Suspense } from "react";
 import { button, ErrorNote, panel, useData } from "@/components/ui";
 import { storeName } from "@/lib/brand";
 import { money } from "@/lib/session";
 import { store } from "@/lib/store";
 
 export default function PackingSlipPage() {
-  const { orderNumber } = useParams<{ orderNumber: string }>();
+  return (
+    <Suspense>
+      <PackingSlip />
+    </Suspense>
+  );
+}
+
+function PackingSlip() {
+  const orderNumber = useSearchParams().get("order");
   const { data, error } = useData(store.orders);
   const row = data?.find((o) => o.order.orderNumber === orderNumber);
 

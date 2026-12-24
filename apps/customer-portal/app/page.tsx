@@ -1,22 +1,23 @@
+"use client";
+
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { ProductGrid } from "@/components/ProductCard";
 import { ProductArt } from "@/components/ProductArt";
 import { catalog, type CategoryNode, type Product } from "@/lib/catalog";
 
-export const dynamic = "force-dynamic";
+export default function HomePage() {
+  const [data, setData] = useState<{ categories: CategoryNode[]; products: Product[] } | null>(null);
+  const [failed, setFailed] = useState(false);
+  const categories = data?.categories ?? [];
+  const products = data?.products ?? [];
 
-export default async function HomePage() {
-  let categories: CategoryNode[] = [];
-  let products: Product[] = [];
-  let failed = false;
-  try {
-    const [c, p] = await Promise.all([catalog.categories(), catalog.products({ size: "100", sort: "oldest" })]);
-    categories = c;
-    products = p.content;
-  } catch {
-    failed = true;
-  }
+  useEffect(() => {
+    Promise.all([catalog.categories(), catalog.products({ size: "100", sort: "oldest" })])
+      .then(([c, p]) => setData({ categories: c, products: p.content }))
+      .catch(() => setFailed(true));
+  }, []);
 
   return (
     <main>
@@ -40,6 +41,7 @@ export default async function HomePage() {
       <div className="h-3 bg-brand" />
 
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+        {!data && !failed && <p className="mt-10 text-center text-stone-500">Loading our masale…</p>}
         {failed && <p className="mt-10 rounded-xl bg-red-50 p-6 text-center text-brand">Our products could not be loaded. Please refresh in a moment.</p>}
 
         {categories.length > 0 && (

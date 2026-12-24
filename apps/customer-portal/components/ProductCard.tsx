@@ -6,11 +6,11 @@ import { marathiName, type Product } from "@/lib/catalog";
 export function ProductCard({ product }: { product: Product }) {
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-amber-200 bg-white shadow-sm transition hover:shadow-lg">
-      <Link href={`/catalog/${product.slug}`}>
+      <Link href={`/product?item=${product.slug}`}>
         <ProductArt url={product.images[0]?.url} alt={product.name} className="aspect-square" />
       </Link>
       <div className="flex flex-1 flex-col p-3 sm:p-4">
-        <Link href={`/catalog/${product.slug}`} className="font-bold leading-snug hover:text-brand">{product.name}</Link>
+        <Link href={`/product?item=${product.slug}`} className="font-bold leading-snug hover:text-brand">{product.name}</Link>
         <p className="mb-3 text-sm text-stone-500">{marathiName(product)}</p>
         <div className="mt-auto"><BuyBox product={product} /></div>
       </div>
