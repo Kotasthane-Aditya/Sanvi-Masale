@@ -1,9 +1,9 @@
-name: veda-store
+name: sanvi-masale
 
 services:
   postgres:
     image: postgres:16.16-alpine
-    container_name: veda-postgres
+    container_name: sanvi-masale-postgres
     environment:
       POSTGRES_DB: ${POSTGRES_DB:?POSTGRES_DB is required}
       POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER is required}
@@ -23,18 +23,18 @@ services:
   api:
     build:
       context: ./backend
-    container_name: veda-api
+    container_name: sanvi-masale-api
     environment:
       DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB}
       DB_USERNAME: ${POSTGRES_USER}
       DB_PASSWORD: ${POSTGRES_PASSWORD}
       SERVER_PORT: 8080
       APP_ENV: ${APP_ENV:-production}
-      APP_NAME: ${APP_NAME:-veda-store-api}
+      APP_NAME: ${APP_NAME:-sanvi-masale-api}
       APP_VERSION: ${APP_VERSION:-1.0.0}
       CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS}
       JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
-      JWT_ISSUER: ${JWT_ISSUER:-veda-store-api}
+      JWT_ISSUER: ${JWT_ISSUER:-sanvi-masale-api}
       JWT_AUDIENCE: ${JWT_AUDIENCE:-sanvi-portals}
       JWT_ACCESS_TTL_SECONDS: ${JWT_ACCESS_TTL_SECONDS:-900}
       JWT_REFRESH_TTL_SECONDS: ${JWT_REFRESH_TTL_SECONDS:-604800}
@@ -73,7 +73,7 @@ services:
       args:
         NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8080}
         NEXT_PUBLIC_STORE_NAME: ${NEXT_PUBLIC_STORE_NAME:-Store}
-    container_name: veda-customer-portal
+    container_name: sanvi-masale-customer-portal
     environment:
       PORT: 3000
       INTERNAL_API_URL: http://api:8080
@@ -91,7 +91,7 @@ services:
       args:
         NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8080}
         NEXT_PUBLIC_STORE_NAME: ${NEXT_PUBLIC_STORE_NAME:-Store}
-    container_name: veda-admin-portal
+    container_name: sanvi-masale-admin-portal
     environment:
       PORT: 3001
       INTERNAL_API_URL: http://api:8080
@@ -109,7 +109,7 @@ services:
       args:
         NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8080}
         NEXT_PUBLIC_STORE_NAME: ${NEXT_PUBLIC_STORE_NAME:-Store}
-    container_name: veda-warehouse-portal
+    container_name: sanvi-masale-warehouse-portal
     environment:
       PORT: 3002
       INTERNAL_API_URL: http://api:8080

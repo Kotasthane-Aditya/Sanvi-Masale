@@ -11,10 +11,10 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.veda</groupId>
-    <artifactId>veda-store-api</artifactId>
+    <groupId>com.sanvimasale</groupId>
+    <artifactId>sanvi-masale-api</artifactId>
     <version>1.0.0</version>
-    <name>veda-store-api</name>
+    <name>sanvi-masale-api</name>
     <description>Centralized REST API for the single-vendor e-commerce platform</description>
 
     <properties>

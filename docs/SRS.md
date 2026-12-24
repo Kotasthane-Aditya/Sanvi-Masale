@@ -1,4 +1,4 @@
-# Software Requirements Specification (SRS) — Sanvi
+# Software Requirements Specification (SRS) — Sanvi Masale
 
 **Status:** Draft for approval (Phase 2/3 planning artifact)  
 **Date:** 2026-12-22
@@ -6,7 +6,7 @@
 ## 1. Introduction
 
 ### 1.1 Purpose
-Define functional and non-functional software requirements for the Sanvi single-vendor e-commerce platform.
+Define functional and non-functional software requirements for the Sanvi Masale single-vendor e-commerce platform.
 
 ### 1.2 Scope
 Three portals (Customer, Admin, Warehouse), one centralized Spring Boot modular-monolith backend, one PostgreSQL database, external payment/logistics/notification integrations via adapters.

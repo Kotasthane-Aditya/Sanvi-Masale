@@ -1,13 +1,13 @@
-# Business Requirements Document (BRD) — Sanvi
+# Business Requirements Document (BRD) — Sanvi Masale
 
-**Project:** Sanvi — Single-Vendor E-commerce Platform  
+**Project:** Sanvi Masale — Single-Vendor E-commerce Platform  
 **Status:** Draft for approval (Phase 2/3 planning artifact)  
 **Date:** 2026-12-22  
 **Scope rule:** This document defines business requirements. It does **not** authorize Phase 2+ feature implementation without explicit approval.
 
 ## 1. Executive summary
 
-Sanvi is a single-vendor, Indian manufacturer-owned e-commerce business platform. The business owner manufactures products, owns one warehouse (initially), controls pricing/availability, sells directly to end customers, fulfills orders through its own warehouse, and uses external payment gateways and delivery partners.
+Sanvi Masale is a single-vendor, Indian manufacturer-owned e-commerce business platform. The business owner manufactures products, owns one warehouse (initially), controls pricing/availability, sells directly to end customers, fulfills orders through its own warehouse, and uses external payment gateways and delivery partners.
 
 The platform will be a complete business ecosystem (not a demo/cart prototype) with three independent portals, one centralized backend, and one PostgreSQL database.
 
@@ -26,7 +26,7 @@ The platform will be a complete business ecosystem (not a demo/cart prototype) w
 | Item | Decision |
 |---|---|
 | Business model | Single-vendor (NOT a marketplace) |
-| Seller | One manufacturer/organization (Sanvi) |
+| Seller | One manufacturer/organization (Sanvi Masale) |
 | Inventory owner | Business owner; single warehouse initially |
 | Sales channel | Direct-to-customer web storefront |
 | Geography | India (INR, GST-ready) |
@@ -94,7 +94,7 @@ Health checks, logs, metrics-ready design, migration-safe schema, backups/recove
 
 ## 7. Assumptions (approved/default where unspecified)
 
-- Brand display name is **Sanvi** (1A: display-only rename; internal code/package IDs may remain `veda` until an explicit refactor is approved).
+- The project and brand name is **Sanvi Masale**. Code and package names use `sanvimasale`.
 - Single organization, single warehouse for v1.
 - Currency INR; GST-ready fields/workflows required (exact GST-inclusive/exclusive rule to be confirmed before pricing implementation).
 - Full ecosystem planned; implementation is phase-by-phase with explicit approval per phase.

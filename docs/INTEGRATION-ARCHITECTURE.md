@@ -1,4 +1,4 @@
-# Payment & Delivery Integration Architecture — Sanvi (Planned)
+# Payment & Delivery Integration Architecture — Sanvi Masale (Planned)
 
 **Status:** Draft for approval (Phase 2/3 planning artifact)
 

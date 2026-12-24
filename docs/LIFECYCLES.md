@@ -1,4 +1,4 @@
-# Lifecycles — Sanvi (Planned)
+# Lifecycles — Sanvi Masale (Planned)
 
 **Status:** Draft for approval (Phase 2/3 planning artifact)
 

@@ -1,4 +1,4 @@
-# Architecture — Sanvi (Phase 1)
+# Architecture — Sanvi Masale (Phase 1)
 
 ## Goals
 
@@ -47,11 +47,11 @@ storage. None are implemented in Phase 1.
 
 ## Layered backend (clean architecture, SOLID)
 
-Package `com.veda.store`:
+Package `com.sanvimasale.store`:
 
 | Layer | Responsibility | Contents |
 |-------|----------------|----------|
-| Application entry | Bootstrap + config | `VedaStoreApplication`, `AppProperties`, `SecurityConfig`, `OpenApiConfig` |
+| Application entry | Bootstrap + config | `SanviMasaleApplication`, `AppProperties`, `SecurityConfig`, `OpenApiConfig` |
 | Controllers | HTTP in/out only; no business logic | `HealthController` |
 | Services | Business rules and orchestration | `HealthService` |
 | Common | Cross-cutting behavior | `GlobalExceptionHandler` (ProblemDetail) |

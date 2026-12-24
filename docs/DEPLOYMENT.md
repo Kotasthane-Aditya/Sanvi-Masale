@@ -1,4 +1,4 @@
-# Deployment — Sanvi (Phase 5.1)
+# Deployment — Sanvi Masale (Phase 5.1)
 
 ## Docker Compose
 

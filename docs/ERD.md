@@ -1,4 +1,4 @@
-# Database Entity Relationship Design — Sanvi (Planned)
+# Database Entity Relationship Design — Sanvi Masale (Planned)
 
 **Status:** Planning artifact with implemented slices: Flyway V1-V8 cover auth (V2-V4), catalog (V5-V6), cart (V7), and customer addresses/immutable orders (V8); online payments, shipments, and manufacturing/inventory tables remain planned.
 

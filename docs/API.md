@@ -1,4 +1,4 @@
-# API — Sanvi (Phase 8)
+# API — Sanvi Masale (Phase 8)
 
 ## Base URL
 
@@ -47,7 +47,7 @@ Auth notes:
 ```json
 {
   "status": "UP",
-  "application": "veda-store-api",
+  "application": "sanvi-masale-api",
   "version": "1.0.0",
   "environment": "local",
   "database": { "status": "UP", "latencyMs": 6, "message": "Connected" },

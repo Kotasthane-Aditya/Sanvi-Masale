@@ -3,7 +3,7 @@ spring:
     exclude:
       - org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration
   application:
-    name: veda-store-api
+    name: sanvi-masale-api
   datasource:
     url: ${DB_URL}
     username: ${DB_USERNAME}
@@ -45,14 +45,14 @@ server:
     include-binding-errors: never
 
 app:
-  name: ${APP_NAME:veda-store-api}
+  name: ${APP_NAME:sanvi-masale-api}
   version: ${APP_VERSION:1.0.0}
   environment: ${APP_ENV:local}
   cors:
     allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:3001,http://localhost:3002}
   security:
     jwt-secret: ${JWT_SECRET}
-    jwt-issuer: ${JWT_ISSUER:veda-store-api}
+    jwt-issuer: ${JWT_ISSUER:sanvi-masale-api}
     jwt-audience: ${JWT_AUDIENCE:sanvi-portals}
     access-token-ttl-seconds: ${JWT_ACCESS_TTL_SECONDS:900}
     refresh-token-ttl-seconds: ${JWT_REFRESH_TTL_SECONDS:604800}
@@ -100,4 +100,4 @@ springdoc:
     enabled: true
     path: /swagger-ui.html
     operations-sorter: method
-  packages-to-scan: com.veda.store
+  packages-to-scan: com.sanvimasale.store

@@ -1,4 +1,4 @@
-# Roadmap — Sanvi
+# Roadmap — Sanvi Masale
 
 > Current status (2026-12-24) is in [PROJECT-STATUS.md](PROJECT-STATUS.md). The tables below predate the demo work.
 

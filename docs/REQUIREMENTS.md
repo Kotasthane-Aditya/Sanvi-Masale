@@ -1,4 +1,4 @@
-# Requirements summary — Sanvi (Phase 1 planning evidence)
+# Requirements summary — Sanvi Masale (Phase 1 planning evidence)
 
 This document summarizes the business and software requirements analyzed before
 Phase 1 implementation. It supports the Phase 1 deliverable and is not a
@@ -59,7 +59,7 @@ returns/refunds, notifications, reports, analytics.
 
 ## Assumptions and open questions
 
-- Working brand name `Sanvi`; configurable via `NEXT_PUBLIC_STORE_NAME`.
+- Brand name `Sanvi Masale`; configurable via `NEXT_PUBLIC_STORE_NAME`.
 - Currency INR; tax/GST rules to be configured in a later phase.
 - Delivery partners and payment gateways to be selected/configured in later
   phases; sandbox/test mode only during development.

@@ -1,4 +1,4 @@
-# Sanvi — Single-Vendor E-commerce Platform
+# Sanvi Masale — Single-Vendor E-commerce Platform
 
 Phase 1 foundation, Phase 5.1 authentication/security hardening, Phase 6 catalog management, Phase 7 customer storefront browsing, and Phase 8 cart/checkout/orders for a
 single-vendor, manufacturer-owned e-commerce platform: one centralized Spring
@@ -85,8 +85,8 @@ single-vendor-ecommerce/
 │   ├── Dockerfile
 │   ├── pom.xml
 │   ├── mvnw / mvnw.cmd / .mvn/wrapper
-│   ├── src/main/java/com/veda/store/
-│   │   ├── VedaStoreApplication.java
+│   ├── src/main/java/com/sanvimasale/store/
+│   │   ├── SanviMasaleApplication.java
 │   │   ├── config/            # AppProperties, AuthProperties, SecurityConfig, OpenApiConfig
 │   │   ├── common/            # GlobalExceptionHandler
 │   │   ├── auth/              # JWT/RBAC auth: controllers, services, entities, repositories, security
@@ -166,7 +166,7 @@ make docker-down
 ```
 
 Services are named `postgres`, `api`, `customer-portal`, `admin-portal`,
-`warehouse-portal` on network `veda-store_default`.
+`warehouse-portal` on network `sanvi-masale_default`.
 
 ## API endpoints
 
@@ -181,7 +181,7 @@ Expected health response:
 ```json
 {
   "status": "UP",
-  "application": "veda-store-api",
+  "application": "sanvi-masale-api",
   "version": "1.0.0",
   "environment": "local",
   "database": { "status": "UP", "latencyMs": 6, "message": "Connected" },

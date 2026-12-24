@@ -1,4 +1,4 @@
-# Module Breakdown — Sanvi (Modular Monolith)
+# Module Breakdown — Sanvi Masale (Modular Monolith)
 
 **Status:** Draft for approval (Phase 2/3 planning artifact)
 
@@ -8,9 +8,9 @@
 - No microservices until a proven scaling/team boundary requires it.
 - Future extractable seams: payments, shipping, notifications, reporting.
 
-## Backend modules (planned packages under `com.veda.store`)
+## Backend modules (planned packages under `com.sanvimasale.store`)
 
-> Note: internal package name remains `com.veda.store` under 1A brand-only rename; a full refactor to `com.sanvi.*` requires explicit approval.
+> Note: the backend package is `com.sanvimasale.store`.
 
 | Module | Responsibility | Key components (future) |
 |---|---|---|

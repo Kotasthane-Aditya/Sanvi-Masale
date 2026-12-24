@@ -1,4 +1,4 @@
-# Development — Sanvi (Phase 5.1)
+# Development — Sanvi Masale (Phase 5.1)
 
 ## Prerequisites
 

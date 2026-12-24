@@ -1,4 +1,4 @@
-# Roles and Permissions Matrix — Sanvi (Planned)
+# Roles and Permissions Matrix — Sanvi Masale (Planned)
 
 **Status:** Draft for approval (Phase 2/3 planning artifact). Enforcement starts at Phase 5 (Auth/RBAC).
 
